@@ -1,382 +1,512 @@
 <!doctype html>
 <html lang="en">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-    <meta name="color-scheme" content="light dark" />
-    <meta name="description" content="Draft by Ryan — Social Media Management Portfolio. Helping UK small businesses look professional, stay active and grow on Instagram and Facebook." />
-    <link rel="icon" href="data:," />
-    <title>Draft by Ryan — Social Media Management Portfolio</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&family=DM+Serif+Display&display=swap" rel="stylesheet" />
-    <style>
-      :root {
-        color-scheme: light;
-        --bg: #f4f4f1;
-        --surface: #ffffff;
-        --surface-2: #ecece7;
-        --ink: #181916;
-        --muted: #5f625c;
-        --faint: #8a8d86;
-        --line: #e2e1da;
-        --accent: #8a6d1b;
-        --accent-strong: #6f5612;
-        --accent-soft: #f3ecd4;
-        --shadow: 0 1px 2px rgba(24,25,22,.04), 0 12px 32px rgba(24,25,22,.06);
-        --shadow-hover: 0 2px 4px rgba(24,25,22,.05), 0 18px 40px rgba(24,25,22,.09);
-      }
-      @media (prefers-color-scheme: dark) {
-        :root {
-          color-scheme: dark;
-          --bg: #131412;
-          --surface: #1d1e1b;
-          --surface-2: #262724;
-          --ink: #f2f1eb;
-          --muted: #b3b5ad;
-          --faint: #8b8e86;
-          --line: #2e302c;
-          --accent: #d9b45c;
-          --accent-strong: #ecca7a;
-          --accent-soft: #2e2a1a;
-          --shadow: 0 1px 2px rgba(0,0,0,.25), 0 12px 32px rgba(0,0,0,.28);
-          --shadow-hover: 0 2px 4px rgba(0,0,0,.3), 0 18px 40px rgba(0,0,0,.35);
-        }
-      }
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:,">
+<title>Draft by Ryan — Social Media Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,500;6..72,700;6..72,800&family=Public+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  button,[role="button"],select,summary,input:not([type="checkbox"],[type="radio"]){min-height:2.25rem}
+  body{padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+  :root{
+    --bg:#f4f5f7; --surface:#ffffff; --surface2:#eceef2;
+    --ink:#14181f; --muted:#5b6472; --faint:#8a93a3;
+    --line:#dde1e8; --accent:#1a4fd6; --accent-ink:#ffffff;
+    --teal:#0e7a5f; --gold:#b7791f;
+    --dark-bg:#101828; --dark-ink:#f4f6f9; --dark-muted:#b9c2d0; --dark-line:rgba(255,255,255,.16);
+    --chip-bg:#ffffff;
+    --shadow:0 1px 2px rgba(16,24,40,.05),0 8px 24px rgba(16,24,40,.05);
+    color-scheme:light dark;
+  }
+  @media (prefers-color-scheme:dark){
+    :root{
+      --bg:#0f1216; --surface:#171c24; --surface2:#1e242e;
+      --ink:#edf0f4; --muted:#a7b0bf; --faint:#7d8798;
+      --line:#2a323f; --accent:#6b96ff; --accent-ink:#0b1220;
+      --teal:#3ecfae; --gold:#e3a93e;
+      --chip-bg:#171c24;
+      --shadow:0 1px 2px rgba(0,0,0,.3),0 8px 24px rgba(0,0,0,.25);
+    }
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:"Public Sans",system-ui,sans-serif;font-size:16px;line-height:1.55;-webkit-font-smoothing:antialiased}
+  a{color:var(--accent)}
+  .wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+  /* Intro */
+  .intro{padding:44px 0 8px}
+  .intro h1{font-family:"Newsreader",Georgia,serif;font-weight:800;font-size:clamp(2.1rem,5.2vw,3.4rem);line-height:1.04;letter-spacing:-.01em;margin:0 0 14px;max-width:16em}
+  .intro p.lede{font-size:1.08rem;color:var(--muted);max-width:44em;margin:0 0 22px}
+  .intro p.lede strong{color:var(--ink)}
+  .stats{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 8px}
+  .stat{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px 16px;min-width:128px}
+  .stat b{display:block;font-family:"Newsreader",Georgia,serif;font-size:1.55rem;line-height:1}
+  .stat span{font-size:.82rem;color:var(--muted)}
+  .note{font-size:.86rem;color:var(--muted);border:1px dashed var(--line);border-radius:12px;padding:12px 14px;margin:18px 0 0;background:var(--surface)}
+  .note strong{color:var(--ink)}
+  /* Top 10 */
+  .topband{background:var(--dark-bg);color:var(--dark-ink);border-radius:20px;padding:28px 26px 10px;margin:34px 0 8px}
+  .topband h2{font-family:"Newsreader",Georgia,serif;font-size:clamp(1.6rem,3.4vw,2.2rem);margin:0 0 6px;line-height:1.1}
+  .topband>p{color:var(--dark-muted);margin:0 0 20px;max-width:46em;font-size:.98rem}
+  .topgrid{display:grid;grid-template-columns:1fr 1fr;gap:0 28px}
+  .topitem{display:flex;gap:14px;padding:15px 0;border-top:1px solid var(--dark-line)}
+  .topnum{font-family:"Newsreader",Georgia,serif;font-weight:800;font-size:1.5rem;line-height:1;color:#e3a93e;min-width:1.4em}
+  .topitem h3{margin:0 0 3px;font-size:1.02rem}
+  .topitem h3 span{color:var(--dark-muted);font-weight:500;font-size:.88rem}
+  .topitem p{margin:0;color:var(--dark-muted);font-size:.92rem}
+  .topitem a{color:#9db9ff}
+  .honour{border-top:1px solid var(--dark-line);padding:16px 0 22px;color:var(--dark-muted);font-size:.92rem}
+  .honour strong{color:var(--dark-ink)}
+  /* Filters */
+  .filterbar{position:sticky;top:0;z-index:20;background:var(--bg);padding:16px 0 12px;margin-top:26px}
+  .filterbar h2{font-family:"Newsreader",Georgia,serif;font-size:1.7rem;margin:0 0 4px}
+  .filterbar .sub{color:var(--muted);font-size:.94rem;margin:0 0 14px}
+  .searchrow{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+  .searchrow input[type="search"]{flex:1 1 240px;padding:10px 14px;border:1px solid var(--line);border-radius:999px;background:var(--surface);color:var(--ink);font:inherit;font-size:.95rem}
+  .chips{display:flex;flex-wrap:wrap;gap:8px}
+  .chip{border:1px solid var(--line);background:var(--chip-bg);color:var(--ink);border-radius:999px;padding:8px 14px;font:inherit;font-size:.88rem;font-weight:600;cursor:pointer;min-height:2.25rem}
+  .chip[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+  .countline{font-size:.88rem;color:var(--muted);margin:10px 0 0}
+  /* Cards */
+  .grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;padding:8px 0 10px}
+  .card{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:20px;box-shadow:var(--shadow);display:flex;flex-direction:column}
+  .card.hidden{display:none}
+  .cardhead{display:flex;justify-content:space-between;gap:12px;align-items:flex-start}
+  .card h3{font-family:"Newsreader",Georgia,serif;font-size:1.32rem;line-height:1.15;margin:0}
+  .industry{font-size:.84rem;color:var(--muted);margin:3px 0 0}
+  .badge{flex:none;font-size:.72rem;font-weight:800;letter-spacing:.04em;background:var(--gold);color:#1a1200;border-radius:999px;padding:5px 10px;margin-top:2px}
+  .followers{font-size:.9rem;margin:12px 0 0}
+  .followers b{font-weight:700}
+  .followers .flag{display:block;color:var(--gold);font-size:.82rem;margin-top:2px}
+  .links{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 0}
+  .links a{display:inline-flex;align-items:center;min-height:2.25rem;padding:7px 13px;border:1px solid var(--line);border-radius:999px;text-decoration:none;font-size:.86rem;font-weight:600;color:var(--ink);background:var(--surface)}
+  .links a:hover{border-color:var(--accent);color:var(--accent)}
+  .links a.ig{border-color:var(--accent);color:var(--accent)}
+  .card h4{font-size:.78rem;font-weight:800;letter-spacing:.07em;text-transform:uppercase;color:var(--faint);margin:18px 0 7px}
+  .formats{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px}
+  .formats li{font-size:.82rem;background:var(--surface2);border-radius:8px;padding:5px 9px}
+  .why{font-size:.93rem;color:var(--muted);margin:0}
+  .why strong{color:var(--ink)}
+  .empty{display:none;text-align:center;color:var(--muted);padding:36px 10px;font-size:.98rem}
+  .empty.show{display:block}
+  /* Closing */
+  .closing{margin:30px 0 54px;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:22px}
+  .closing h2{font-family:"Newsreader",Georgia,serif;font-size:1.4rem;margin:0 0 10px}
+  .closing ul{margin:0;padding-left:20px;color:var(--muted);font-size:.93rem}
+  .closing li{margin-bottom:7px}
+  .closing li strong{color:var(--ink)}
+  footer{padding:0 0 34px;color:var(--faint);font-size:.84rem}
+  @media (max-width:760px){
+    .grid{grid-template-columns:1fr}
+    .topgrid{grid-template-columns:1fr}
+    .intro{padding-top:30px}
+    .topband{padding:22px 18px 6px;border-radius:16px}
+    .filterbar{position:static}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
 
-      * { box-sizing: border-box; }
-      html { -webkit-text-size-adjust: 100%; }
-      body {
-        margin: 0;
-        background: var(--bg);
-        color: var(--ink);
-        font-family: "DM Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
-        font-size: 16px;
-        line-height: 1.55;
-        -webkit-font-smoothing: antialiased;
-      }
-      a { color: inherit; }
-      ::selection { background: var(--accent-soft); }
+  <header class="intro">
+    <h1>Social Media Portfolio — Draft by Ryan</h1>
+    <p class="lede">A curated portfolio from <strong>Draft by Ryan</strong>: twenty-nine small and mid-sized UK brands — <strong>no household-name giants</strong> — studied for creativity, engagement and originality rather than size. Every brand here sits roughly between 10k and 500k Instagram followers. Each card breaks down the content formats and tactics worth learning from, with direct links to the brand's Instagram and Facebook pages only.</p>
+    <div class="stats">
+      <div class="stat"><b>29</b><span>brands researched</span></div>
+      <div class="stat"><b>10</b><span>top picks highlighted</span></div>
+      <div class="stat"><b>10k–500k</b><span>Instagram followers, approx.</span></div>
+      <div class="stat"><b>15+</b><span>industries covered</span></div>
+    </div>
+    <p class="note"><strong>How to read the numbers:</strong> follower counts are approximate, taken from tracker snapshots and dated articles in November–December 2026 — they are not live counts. Where a figure is stale, conflicting or unverified, the card says so. Every card in this portfolio links only to the brand's Instagram and Facebook pages.</p>
+  </header>
 
-      .wrap { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
+  <section class="topband" aria-labelledby="top10h">
+    <h2 id="top10h">The Top 10 — strongest creative inspiration</h2>
+    <p>Chosen purely for transferable strategy, not page size. Each lesson works for a normal-sized client account.</p>
+    <div class="topgrid">
+      <div class="topitem"><div class="topnum">1</div><div><h3>Lucky Saint <span>· ~44k · alcohol-free beer</span></h3><p>Borrow someone else's community: embed the brand in running culture instead of buying reach, and own a calendar moment — Dry January — every year. <a href="#brand-lucky-saint">See card</a></p></div></div>
+      <div class="topitem"><div class="topnum">2</div><div><h3>Insane Grain <span>· ~10.5k · healthy snacks</span></h3><p>One audacious, precisely targeted stunt — the campaign to get Harry Kane's attention — beat any media budget and ended with him investing. <a href="#brand-insane-grain">See card</a></p></div></div>
+      <div class="topitem"><div class="topnum">3</div><div><h3>TRIP <span>· ~171k · functional drinks</span></h3><p>Sell the feeling, not the ingredient: a calm, pastel visual world that is the opposite of category noise, with copy that names the moment to buy. <a href="#brand-trip">See card</a></p></div></div>
+      <div class="topitem"><div class="topnum">4</div><div><h3>Oddbox <span>· ~150k · wonky veg boxes</span></h3><p>Turn the product's flaw into the mascot. Humour, quantified impact and box-content recipes turn a subscription into a weekly ritual. <a href="#brand-oddbox">See card</a></p></div></div>
+      <div class="topitem"><div class="topnum">5</div><div><h3>UpCircle Beauty <span>· ~190k · upcycled skincare</span></h3><p>Let the community design the product: scent polls double as market research, and the team replies to nearly every comment. <a href="#brand-upcircle">See card</a></p></div></div>
+      <div class="topitem"><div class="topnum">6</div><div><h3>D.LOUISE <span>· ~280k · jewellery</span></h3><p>A 12-person team winning on video: witty, founder-led, almost entirely video, with one clear promise — waterproof, everyday. <a href="#brand-dlouise">See card</a></p></div></div>
+      <div class="topitem"><div class="topnum">7</div><div><h3>smol <span>· ~176k · eco cleaning</span></h3><p>Free-trial social as the acquisition engine for a boring category, plus one-line comparison copy and a 12,000-person customer testing panel. <a href="#brand-smol">See card</a></p></div></div>
+      <div class="topitem"><div class="topnum">8</div><div><h3>Flash Pack <span>· ~218k · group travel</span></h3><p>Think like a publisher, not a brand: memes, traveller interviews and Stories polls serve the community first. A £15k asset library drove £30m+ in bookings. <a href="#brand-flash-pack">See card</a></p></div></div>
+      <div class="topitem"><div class="topnum">9</div><div><h3>Made by Mitchell <span>· ~442k · cosmetics</span></h3><p>The founder is the content: artistry-first tutorials and live selling turned a 1–10-person brand into a TikTok Shop record-breaker — $1m in 24 hours. <a href="#brand-made-by-mitchell">See card</a></p></div></div>
+      <div class="topitem"><div class="topnum">10</div><div><h3>Dishoom <span>· ~385k · restaurants</span></h3><p>Sell a world, not a menu: storytelling, conversation and culture make the feed read like a magazine — and the table booking follows. <a href="#brand-dishoom">See card</a></p></div></div>
+    </div>
+    <p class="honour"><strong>Honourable mentions:</strong> DASH Water (a named series, and captions that give viewers a job to do) · Bloom &amp; Wild (the Mother's Day opt-out — respect as a loyalty strategy) · Pooky (a UGC hashtag as the whole creative department) · Pact Coffee (+4,500% video views from video-led organic).</p>
+  </section>
 
-      /* ---------- Hero ---------- */
-      .hero { padding: 72px 0 56px; border-bottom: 1px solid var(--line); }
-      .brandline {
-        display: flex; align-items: center; gap: 12px;
-        font-size: 12px; font-weight: 700; letter-spacing: .16em; text-transform: uppercase;
-        color: var(--accent-strong);
-      }
-      .brandline::after { content: ""; height: 1px; flex: 0 0 56px; background: var(--accent); opacity: .55; }
-      .hero h1 {
-        font-family: "DM Serif Display", Georgia, serif;
-        font-weight: 400;
-        font-size: clamp(2.35rem, 5.2vw, 3.9rem);
-        line-height: 1.08;
-        letter-spacing: -.01em;
-        margin: 22px 0 0;
-        max-width: 820px;
-        text-wrap: balance;
-      }
-      .hero h1 .accent { color: var(--accent-strong); }
-      .subtitle {
-        margin: 20px 0 0; max-width: 620px;
-        font-size: clamp(1.05rem, 2vw, 1.22rem); line-height: 1.6; color: var(--muted);
-      }
-      .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 30px; }
-      .chip {
-        display: inline-flex; align-items: center; gap: 7px;
-        padding: 7px 13px; border: 1px solid var(--line); border-radius: 999px;
-        background: var(--surface); font-size: 13.5px; font-weight: 600; color: var(--ink);
-      }
-      .chip svg { width: 15px; height: 15px; color: var(--accent-strong); flex: none; }
-      .chip .dot { width: 6px; height: 6px; border-radius: 50%; background: var(--accent); flex: none; }
+  <div class="filterbar">
+    <h2>All 29 brands</h2>
+    <p class="sub">Filter by industry, search by name, or show only the Top 10 picks.</p>
+    <div class="searchrow">
+      <input type="search" id="q" placeholder="Search a brand or industry…" aria-label="Search brands">
+    </div>
+    <div class="chips" role="group" aria-label="Filter by industry">
+      <button class="chip" data-filter="all" aria-pressed="true">All brands</button>
+      <button class="chip" data-filter="top" aria-pressed="false">Top 10 picks</button>
+      <button class="chip" data-filter="food" aria-pressed="false">Food &amp; drink</button>
+      <button class="chip" data-filter="eat" aria-pressed="false">Restaurants &amp; coffee</button>
+      <button class="chip" data-filter="fashion" aria-pressed="false">Fashion &amp; beauty</button>
+      <button class="chip" data-filter="jewellery" aria-pressed="false">Jewellery</button>
+      <button class="chip" data-filter="home" aria-pressed="false">Home &amp; lifestyle</button>
+      <button class="chip" data-filter="travel" aria-pressed="false">Travel &amp; fintech</button>
+    </div>
+    <p class="countline" id="countline">Showing all 29 brands</p>
+  </div>
 
-      /* ---------- Sections ---------- */
-      section { padding: 64px 0 8px; }
-      .sec-head { max-width: 680px; margin-bottom: 34px; }
-      .sec-label {
-        font-size: 12px; font-weight: 700; letter-spacing: .16em; text-transform: uppercase;
-        color: var(--accent-strong); margin: 0 0 10px;
-      }
-      .sec-head h2 {
-        font-family: "DM Serif Display", Georgia, serif; font-weight: 400;
-        font-size: clamp(1.7rem, 3.4vw, 2.35rem); line-height: 1.15; margin: 0;
-        text-wrap: balance;
-      }
-      .sec-head p { margin: 12px 0 0; color: var(--muted); font-size: 1.02rem; }
+  <main class="grid" id="grid">
 
-      /* ---------- Services ---------- */
-      .services { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
-      .service {
-        background: var(--surface); border: 1px solid var(--line); border-radius: 14px;
-        padding: 26px 22px 28px; box-shadow: var(--shadow);
-        transition: box-shadow .2s ease, border-color .2s ease;
-      }
-      .service:hover { box-shadow: var(--shadow-hover); border-color: var(--accent); }
-      .service .icon {
-        width: 44px; height: 44px; border-radius: 10px;
-        background: var(--accent-soft); color: var(--accent-strong);
-        display: flex; align-items: center; justify-content: center; margin-bottom: 18px;
-      }
-      .service .icon svg { width: 21px; height: 21px; }
-      .service h3 { margin: 0 0 8px; font-size: 1.06rem; font-weight: 700; letter-spacing: -.01em; }
-      .service p { margin: 0; color: var(--muted); font-size: .95rem; line-height: 1.6; }
+    <!-- FOOD & DRINK -->
+    <article class="card" id="brand-trip" data-cat="food" data-top="1" data-name="trip functional drinks wellness">
+      <div class="cardhead"><div><h3>TRIP</h3><p class="industry">Functional drinks / wellness</p></div><span class="badge">TOP 10</span></div>
+      <p class="followers">Instagram <b>~171k followers</b> · Dec 2026</p>
+      <div class="links"><a class="ig" href="https://www.instagram.com/trip.drinks" target="_blank" rel="noopener">Instagram @trip.drinks</a><a href="https://www.facebook.com/drinktrip" target="_blank" rel="noopener">Facebook</a></div>
+      <h4>Strongest formats</h4>
+      <ul class="formats"><li>Serene pastel Reels &amp; Stories</li><li>Founder stories</li><li>Customer stress/anxiety stories</li><li>Occasion-led copy — “Find your calm”</li><li>Calm app partnership (2025)</li></ul>
+      <h4>Why it works</h4>
+      <p class="why">TRIP sells a <strong>feeling — “calm in everyday chaos”</strong> — not the ingredient. The soft-pastel, slow-paced visual identity is the opposite of loud drinks marketing, so it stops the scroll. Occasion-led copy names the exact moment (wind-down, Sunday reset) and links it to a product, which is what turns viewers into buyers.</p>
+    </article>
 
-      /* ---------- Pages ---------- */
-      .pages { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
-      .page-card {
-        background: var(--surface); border: 1px solid var(--line); border-radius: 14px;
-        padding: 24px; box-shadow: var(--shadow); display: flex; flex-direction: column;
-        transition: box-shadow .2s ease, border-color .2s ease;
-      }
-      .page-card:hover { box-shadow: var(--shadow-hover); border-color: var(--accent); }
-      .page-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
-      .monogram {
-        width: 46px; height: 46px; border-radius: 50%; flex: none;
-        background: var(--surface-2); border: 1px solid var(--line);
-        display: flex; align-items: center; justify-content: center;
-        font-family: "DM Serif Display", Georgia, serif; font-size: 1.05rem; color: var(--accent-strong);
-      }
-      .platform {
-        display: inline-flex; align-items: center; gap: 6px;
-        font-size: 11.5px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase;
-        padding: 5px 10px; border-radius: 999px; border: 1px solid var(--line);
-        background: var(--bg); color: var(--muted); white-space: nowrap;
-      }
-      .platform svg { width: 13px; height: 13px; color: var(--accent-strong); }
-      .page-card h3 { margin: 16px 0 4px; font-size: 1.12rem; font-weight: 700; letter-spacing: -.01em; line-height: 1.3; }
-      .niche { margin: 0; color: var(--muted); font-size: .93rem; }
-      .followers { margin-top: 20px; padding-top: 18px; border-top: 1px solid var(--line); }
-      .followers .count {
-        font-family: "DM Serif Display", Georgia, serif; font-size: 1.65rem; line-height: 1;
-        color: var(--ink);
-      }
-      .followers .count span { font-family: "DM Sans", sans-serif; font-size: .82rem; font-weight: 600; color: var(--muted); margin-left: 5px; letter-spacing: .02em; }
-      .visit {
-        margin-top: 18px; display: inline-flex; align-items: center; gap: 7px;
-        font-size: .92rem; font-weight: 700; color: var(--accent-strong); text-decoration: none;
-      }
-      .visit svg { width: 15px; height: 15px; transition: transform .18s ease; }
-      .visit:hover { text-decoration: underline; text-underline-offset: 3px; }
-      .visit:hover svg { transform: translate(2px, -2px); }
-      .checked-note { margin: 20px 0 0; font-size: .86rem; color: var(--faint); }
+    <article class="card" id="brand-lucky-saint" data-cat="food" data-top="1" data-name="lucky saint alcohol free beer">
+      <div class="cardhead"><div><h3>Lucky Saint</h3><p class="industry">Alcohol-free beer</p></div><span class="badge">TOP 10</span></div>
+      <p class="followers">Instagram <b>~44k followers</b> · Kolsquare, Sept 2026 · 84% UK audience</p>
+      <div class="links"><a class="ig" href="https://www.instagram.com/luckysaintbeer" target="_blank" rel="noopener">Instagram @luckysaintbeer</a><a href="https://www.facebook.com/luckysaintbeer" target="_blank" rel="noopener">Facebook</a></div>
+      <h4>Strongest formats</h4>
+      <ul class="formats"><li>Running-community content</li><li>Dry January campaign Reels</li><li>Launch stunts</li><li>Run-club partnerships</li></ul>
+      <h4>Why it works</h4>
+      <p class="why">Premium positioning — <strong>“beer that happens to have no alcohol”</strong> — plus borrowed communities. Instead of buying reach, Lucky Saint shows up inside running culture (Unsanctioned Athletics, Midnight Runners, Saucony) where its drinkers already are. As Dry January's official beer five years running, with 100k pints given away in January 2026, a calendar moment becomes an annual acquisition engine. Small page, outsized cultural presence.</p>
+    </article>
 
-      /* ---------- Footer ---------- */
-      footer { margin-top: 72px; border-top: 1px solid var(--line); background: var(--surface); }
-      .footer-row {
-        display: flex; flex-wrap: nowrap; align-items: center; justify-content: space-between;
-        gap: 16px; padding: 20px 0; white-space: nowrap;
-      }
-      .footer-row .name { font-weight: 700; font-size: .95rem; letter-spacing: -.01em; }
-      .footer-row a { color: var(--accent-strong); font-weight: 600; font-size: .95rem; text-decoration: none; }
-      .footer-row a:hover { text-decoration: underline; text-underline-offset: 3px; }
+    <article class="card" data-cat="food" data-name="dash water sparkling wonky fruit">
+      <div class="cardhead"><div><h3>DASH Water</h3><p class="industry">Sparkling water — wonky fruit</p></div></div>
+      <p class="followers">Instagram <b>~98k followers</b> · 97,856, ERGauge / StoreSurge, 2026</p>
+      <div class="links"><a class="ig" href="https://www.instagram.com/dashdrinks" target="_blank" rel="noopener">Instagram @dashdrinks</a><a href="https://www.facebook.com/dashdrinks" target="_blank" rel="noopener">Facebook</a></div>
+      <h4>Strongest formats</h4>
+      <ul class="formats"><li>“Meal Deal Reviews” series across grid tiles</li><li>Captions that give viewers a job</li><li>Bright fruit Reels</li><li>Story highlights by motivation</li></ul>
+      <h4>Why it works</h4>
+      <p class="why">One pinned message everywhere — <strong>real fruit, sparkling water, nothing else</strong> — with only the creative frame varied. The episode-style series makes the feed bingeable, and captions like “Help rate Ellie's meal deal below” fill the comments with real opinions. The wonky-fruit story is differentiation and ethics in a single idea, and the subscription model converts interest into recurring revenue.</p>
+    </article>
 
-      /* ---------- Responsive ---------- */
-      @media (max-width: 960px) {
-        .services { grid-template-columns: repeat(2, 1fr); }
-        .pages { grid-template-columns: repeat(2, 1fr); }
-      }
-      @media (max-width: 600px) {
-        .wrap { padding: 0 18px; }
-        .hero { padding: 48px 0 42px; }
-        section { padding: 48px 0 4px; }
-        .services { grid-template-columns: 1fr; }
-        .pages { grid-template-columns: 1fr; }
-        .footer-row { gap: 10px; padding: 16px 0; }
-        .footer-row .name, .footer-row a { font-size: .84rem; }
-      }
-      @media (prefers-reduced-motion: reduce) {
-        .service, .page-card, .visit svg { transition: none; }
-      }
-    </style>
-  </head>
-  <body>
-    <header class="hero">
-      <div class="wrap">
-        <p class="brandline">Draft by Ryan</p>
-        <h1>Draft by Ryan — Social Media <span class="accent">Management</span> Portfolio</h1>
-        <p class="subtitle">Helping UK small businesses look professional, stay active and grow on Instagram and Facebook.</p>
-        <div class="chips" aria-label="Focus areas">
-          <span class="chip">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".5" fill="currentColor"/></svg>
-            Instagram
-          </span>
-          <span class="chip">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>
-            Facebook
-          </span>
-          <span class="chip"><span class="dot" aria-hidden="true"></span>UK small businesses</span>
-          <span class="chip"><span class="dot" aria-hidden="true"></span>Cleaning · Beauty · Bakery · Hospitality</span>
-        </div>
-      </div>
-    </header>
+    <article class="card" data-cat="food" data-name="fiid plant based ready meals">
+      <div class="cardhead"><div><h3>fiid</h3><p class="industry">Plant-based ready meals</p></div></div>
+      <p class="followers">Instagram <b>~13k followers</b> · from brand posts, Mar–Sept 2026</p>
+      <div class="links"><a class="ig" href="https://www.instagram.com/eatfiid" target="_blank" rel="noopener">Instagram @eatfiid</a><a href="https://www.facebook.com/eatfiid" target="_blank" rel="noopener">Facebook</a></div>
+      <h4>Strongest formats</h4>
+      <ul class="formats"><li>“Dear diary, this week I ate” Reels</li><li>Identity-led Reels — “you're one of us now”</li><li>Meal-hack carousels</li><li>Carbon-neutral impact slides</li></ul>
+      <h4>Why it works</h4>
+      <p class="why">A tiny page with <strong>identity-first content</strong>: instead of pushing product, fiid invites viewers into a club and shows the pouch in real meals, not studio shots. Comments from retailers like Ocado and Holland &amp; Barrett show the content doubles as a B2B asset, and sustainability proof is shown as a carousel rather than preached.</p>
+    </article>
 
-    <main class="wrap">
-      <section aria-labelledby="services-heading">
-        <div class="sec-head">
-          <p class="sec-label">Services</p>
-          <h2 id="services-heading">What we do</h2>
-          <p>Day-to-day social media management for local businesses — handled properly, so owners can get on with running the business.</p>
-        </div>
-        <div class="services">
-          <article class="service">
-            <div class="icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
-            </div>
-            <h3>Content Creation</h3>
-            <p>Scroll-stopping posts and reels made for each business.</p>
-          </article>
-          <article class="service">
-            <div class="icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
-            </div>
-            <h3>Regular Posting</h3>
-            <p>Consistent posting so pages never go quiet.</p>
-          </article>
-          <article class="service">
-            <div class="icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.4 8.4 0 0 1-8.5 8.5c-1.5 0-3-.4-4.2-1.1L3 20l1.1-5.3A8.5 8.5 0 1 1 21 11.5z"/></svg>
-            </div>
-            <h3>Engagement</h3>
-            <p>Replies, comments and community management.</p>
-          </article>
-          <article class="service">
-            <div class="icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17l6-6 4 4 8-8"/><path d="M14 7h7v7"/></svg>
-            </div>
-            <h3>Page Growth</h3>
-            <p>Steady, organic growth for local businesses.</p>
-          </article>
-        </div>
-      </section>
+    <article class="card" id="brand-insane-grain" data-cat="food" data-top="1" data-name="insane grain healthy snacks sorghum crisps">
+      <div class="cardhead"><div><h3>Insane Grain</h3><p class="industry">Healthy snacks — sorghum crisps</p></div><span class="badge">TOP 10</span></div>
+      <p class="followers">Instagram <b>~10.5k followers</b><span class="flag">⚠ April 2024 figure, unverified — indicative only.</span></p>
+      <div class="links"><a class="ig" href="https://www.instagram.com/insanegrain" target="_blank" rel="noopener">Instagram @insanegrain</a><a href="https://www.facebook.com/insanegrain" target="_blank" rel="noopener">Facebook</a></div>
+      <h4>Strongest formats</h4>
+      <ul class="formats"><li>Rebellious, edgy brand voice</li><li>Tattooed mascot character</li><li>Guerrilla stunt campaign</li></ul>
+      <h4>Why it works</h4>
+      <p class="why">The smallest page in this list, included purely for creativity. Founder Rushina Shah's guerrilla <strong>“How to get Harry Kane”</strong> campaign — billboards, “Insane Kane” packs and a DM push — ended with Harry Kane investing in the business (The Grocer). Proof that a normal-sized brand can out-create giants with one bold idea aimed at one person.</p>
+    </article>
 
-      <section aria-labelledby="pages-heading">
-        <div class="sec-head">
-          <p class="sec-label">Pages</p>
-          <h2 id="pages-heading">The kinds of UK small-business pages we work with</h2>
-          <p>Examples of the kinds of local pages in the niches we support — cleaning, beauty, bakery and hospitality businesses across the UK.</p>
-        </div>
-        <div class="pages">
-          <article class="page-card">
-            <div class="page-top">
-              <div class="monogram" aria-hidden="true">PP</div>
-              <span class="platform">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".5" fill="currentColor"/></svg>
-                Instagram
-              </span>
-            </div>
-            <h3>Pure Perfection Salons</h3>
-            <p class="niche">Beauty salon · Padiham / Clitheroe / Rawtenstall</p>
-            <div class="followers">
-              <div class="count">10.3K<span>followers</span></div>
-            </div>
-            <a class="visit" href="https://www.instagram.com/pureperfectionsalons/" target="_blank" rel="noopener noreferrer">Visit page
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"/></svg>
-            </a>
-          </article>
+    <article class="card" id="brand-oddbox" data-cat="food" data-top="1" data-name="oddbox wonky veg box subscription">
+      <div class="cardhead"><div><h3>Oddbox</h3><p class="industry">Wonky veg box subscription · B Corp</p></div><span class="badge">TOP 10</span></div>
+      <p class="followers">Instagram <b>~150k followers</b> · Apr 2026 brand posts</p>
+      <div class="links"><a class="ig" href="https://www.instagram.com/oddboxhq" target="_blank" rel="noopener">Instagram @oddboxhq</a><a href="https://www.facebook.com/oddboxhq" target="_blank" rel="noopener">Facebook</a></div>
+      <h4>Strongest formats</h4>
+      <ul class="formats"><li>Googly-eyed veg characters</li><li>Farm behind-the-scenes</li><li>Subscriber wonky-haul UGC</li><li>Recipe Reels from that week's box</li><li>Small-creator seeding</li></ul>
+      <h4>Why it works</h4>
+      <p class="why">The product's flaw is the mascot: <strong>humour turns a supply-chain problem into shareable content</strong>. Quantified impact (“rescued 16 million kg”) gives every post a reason to share, and box-content recipes make the subscription a weekly ritual. One agency campaign overdelivered subscriptions by +127% at −39% CPA, with 5.8k saves.</p>
+    </article>
 
-          <article class="page-card">
-            <div class="page-top">
-              <div class="monogram" aria-hidden="true">7H</div>
-              <span class="platform">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".5" fill="currentColor"/></svg>
-                Instagram
-              </span>
-            </div>
-            <h3>7th Heaven Bakery UK</h3>
-            <p class="niche">Bakery</p>
-            <div class="followers">
-              <div class="count">2,961<span>followers</span></div>
-            </div>
-            <a class="visit" href="https://www.instagram.com/7thheavenbakeryuk/" target="_blank" rel="noopener noreferrer">Visit page
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"/></svg>
-            </a>
-          </article>
+    <article class="card" data-cat="food" data-name="biscuiteers hand iced biscuits gifting">
+      <div class="cardhead"><div><h3>Biscuiteers</h3><p class="industry">Hand-iced biscuits · gifting e-commerce</p></div></div>
+      <p class="followers">Instagram <b>~232k followers</b> · Sept 2026, Gravity by Benchr</p>
+      <div class="links"><a class="ig" href="https://www.instagram.com/biscuiteersltd" target="_blank" rel="noopener">Instagram @biscuiteersltd</a><a href="https://www.facebook.com/biscuiteersltd" target="_blank" rel="noopener">Facebook</a></div>
+      <h4>Strongest formats</h4>
+      <ul class="formats"><li>Icing-process Reels</li><li>“Biscuit theatre” from the Icing Cafés</li><li>Seasonal gifting carousels</li><li>Brand collaborations</li><li>DIY icing tutorials</li></ul>
+      <h4>Why it works</h4>
+      <p class="why">The product is inherently visual, and the brand leans in — its Notting Hill shopfront was twice voted London's most Instagrammed. <strong>Teaching people to ice biscuits themselves</strong> grows the whole gifting category instead of guarding a secret, and corporate collaborations (Paddington Bear, Royal Ascot, Aston Martin, Gucci, Mulberry) turn B2B clients into social content.</p>
+    </article>
 
-          <article class="page-card">
-            <div class="page-top">
-              <div class="monogram" aria-hidden="true">VB</div>
-              <span class="platform">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".5" fill="currentColor"/></svg>
-                Instagram
-              </span>
-            </div>
-            <h3>The Vegan Bakes</h3>
-            <p class="niche">Bakery</p>
-            <div class="followers">
-              <div class="count">38K<span>followers</span></div>
-            </div>
-            <a class="visit" href="https://www.instagram.com/theveganbakes/" target="_blank" rel="noopener noreferrer">Visit page
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"/></svg>
-            </a>
-          </article>
+    <article class="card" data-cat="food" data-name="crosstown doughnuts coffee london">
+      <div class="cardhead"><div><h3>Crosstown Doughnuts</h3><p class="industry">Doughnuts &amp; coffee · London</p></div></div>
+      <p class="followers">Instagram <b>~115k followers</b> · Instastatistics, 114,757</p>
+      <div class="links"><a class="ig" href="https://www.instagram.com/crosstown" target="_blank" rel="noopener">Instagram @crosstown</a><a href="https://www.facebook.com/crosstowndoughnuts" target="_blank" rel="noopener">Facebook</a></div>
+      <h4>Strongest formats</h4>
+      <ul class="formats"><li>Glossy close-up doughnut Reels</li><li>Heritage storytelling</li><li>Seasonal limited drops</li><li>Boosted organic winners</li></ul>
+      <h4>Why it works</h4>
+      <p class="why"><strong>Origin story + craft + scarcity:</strong> every post ties back to the Leather Lane market stall and small-batch making, while limited seasonal flavours create urgency. Its paid case study is the model — boosting only the best organic posts delivered 3.3m impressions and 930k+ engagements across 2025, with purchases up 317% in one conversion quarter.</p>
+    </article>
 
-          <article class="page-card">
-            <div class="page-top">
-              <div class="monogram" aria-hidden="true">SK</div>
-              <span class="platform">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".5" fill="currentColor"/></svg>
-                Instagram
-              </span>
-            </div>
-            <h3>SparKleaning Leeds LTD</h3>
-            <p class="niche">Cleaning · Leeds</p>
-            <div class="followers">
-              <div class="count">1,784<span>followers</span></div>
-            </div>
-            <a class="visit" href="https://www.instagram.com/sparkleaning_leeds/" target="_blank" rel="noopener noreferrer">Visit page
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"/></svg>
-            </a>
-          </article>
+    <!-- RESTAURANTS & COFFEE -->
+    <article class="card" data-cat="eat" data-name="pizza pilgrims neapolitan restaurants">
+      <div class="cardhead"><div><h3>Pizza Pilgrims</h3><p class="industry">Neapolitan pizza restaurants</p></div></div>
+      <p class="followers">Instagram <b>~130k followers</b> · 2026 brand posts</p>
+      <div class="links"><a class="ig" href="https://www.instagram.com/pizzapilgrims" target="_blank" rel="noopener">Instagram @pizzapilgrims</a><a href="https://www.facebook.com/pizzapilgrims" target="_blank" rel="noopener">Facebook</a></div>
+      <h4>Strongest formats</h4>
+      <ul class="formats"><li>Staff-as-face-of-brand Reels</li><li>“In Crust We Trust” menu Reels</li><li>Behind-the-scenes craft</li><li>Masterclasses</li><li>“Pizza in the Post”</li></ul>
+      <h4>Why it works</h4>
+      <p class="why"><strong>People, not just pizza:</strong> putting staff on camera makes a multi-location chain feel like a local pizzeria. Menu Reels double as the menu itself, and masterclasses plus Pizza in the Post give followers a reason to engage even when they can't visit a restaurant.</p>
+    </article>
 
-          <article class="page-card">
-            <div class="page-top">
-              <div class="monogram" aria-hidden="true">UC</div>
-              <span class="platform">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".5" fill="currentColor"/></svg>
-                Instagram
-              </span>
-            </div>
-            <h3>Unique Cake Creations</h3>
-            <p class="niche">Bakery / cakes · Folkestone, Kent</p>
-            <div class="followers">
-              <div class="count">1,507<span>followers</span></div>
-            </div>
-            <a class="visit" href="https://www.instagram.com/uniquecakecreationsuk/" target="_blank" rel="noopener noreferrer">Visit page
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"/></svg>
-            </a>
-          </article>
+    <article class="card" id="brand-dishoom" data-cat="eat" data-top="1" data-name="dishoom bombay irani cafe restaurants">
+      <div class="cardhead"><div><h3>Dishoom</h3><p class="industry">Bombay / Irani café restaurants</p></div><span class="badge">TOP 10</span></div>
+      <p class="followers">Instagram <b>~385k followers</b> · Dec 2026, Buzzlytics · ~9% engagement on Reels</p>
+      <div class="links"><a class="ig" href="https://www.instagram.com/dishoom" target="_blank" rel="noopener">Instagram @dishoom</a><a href="https://www.facebook.com/dishoom" target="_blank" rel="noopener">Facebook</a></div>
+      <h4>Strongest formats</h4>
+      <ul class="formats"><li>“Chai Pe Charcha” conversation Reels</li><li>Vibrant food photography</li><li>UGC reposts</li><li>Cookbook &amp; brand-world content</li></ul>
+      <h4>Why it works</h4>
+      <p class="why">Dishoom sells <strong>a whole world — Bombay, Irani cafés, family, nostalgia</strong> — rather than a menu. The feed feels like a magazine, so followers stay for the stories and book a table as a side effect. Around 9% Reel engagement on a mid-sized page shows depth of connection, not just reach.</p>
+    </article>
 
-          <article class="page-card">
-            <div class="page-top">
-              <div class="monogram" aria-hidden="true">PC</div>
-              <span class="platform">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>
-                Facebook
-              </span>
-            </div>
-            <h3>Phoenix Cleaning Company</h3>
-            <p class="niche">Cleaning · Yorkshire &amp; Manchester</p>
-            <div class="followers">
-              <div class="count">1.4K<span>followers</span></div>
-            </div>
-            <a class="visit" href="https://www.facebook.com/PhoenixCleaningCompany" target="_blank" rel="noopener noreferrer">Visit page
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"/></svg>
-            </a>
-          </article>
-        </div>
-        <p class="checked-note">Follower counts checked on 3 November 2026.</p>
-      </section>
-    </main>
+    <article class="card" data-cat="eat" data-name="pact coffee specialty subscription">
+      <div class="cardhead"><div><h3>Pact Coffee</h3><p class="industry">Specialty coffee subscription</p></div></div>
+      <p class="followers">Instagram <b>~79k followers</b> · Jun 2026 brand post<span class="flag">⚠ Conflicts with a 9.5k snapshot (Oct 2025) — do not quote one figure without this flag. Facebook ~49,500 likes (Q1 2026 benchmark).</span></p>
+      <div class="links"><a class="ig" href="https://www.instagram.com/pactcoffee" target="_blank" rel="noopener">Instagram @pactcoffee</a><a href="https://www.facebook.com/pactcoffee" target="_blank" rel="noopener">Facebook</a></div>
+      <h4>Strongest formats</h4>
+      <ul class="formats"><li>“5 days from roast” freshness claim</li><li>Farmer / direct-trade stories</li><li>Brew guides</li><li>Seasonal recipe Reels</li></ul>
+      <h4>Why it works</h4>
+      <p class="why">A single freshness promise repeated until it becomes the brand, with farmer stories giving the subscription a human face. The results make the case for video-led organic: <strong>+4,500% video views, +312% Facebook engagements per post and £10,300+ in sales from organic social in five months</strong> (Hydrogen case study).</p>
+    </article>
 
-    <footer>
-      <div class="wrap">
-        <div class="footer-row">
-          <span class="name">Draft by Ryan</span>
-          <a href="https://www.draftbyryan.store" target="_blank" rel="noopener noreferrer">www.draftbyryan.store</a>
-        </div>
-      </div>
-    </footer>
-  </body>
+    <article class="card" data-cat="eat" data-name="grind coffee cafes dtc">
+      <div class="cardhead"><div><h3>Grind</h3><p class="industry">Coffee — cafés + direct-to-consumer</p></div></div>
+      <p class="followers">Instagram <b>~248k followers</b> · Sept–Nov 2026, Gravity / Pinpoint · Facebook ~15k</p>
+      <div class="links"><a class="ig" href="https://www.instagram.com/grind" target="_blank" rel="noopener">Instagram @grind</a><a href="https://www.facebook.com/grind" target="_blank" rel="noopener">Facebook</a></div>
+      <h4>Strongest formats</h4>
+      <ul class="formats"><li>Behind-the-scenes café &amp; HQ content</li><li>Daily latte ritual Reels</li><li>Pink-cup visual identity</li><li>At-home coffee content</li></ul>
+      <h4>Why it works</h4>
+      <p class="why">An <strong>instantly recognisable visual system — the pink cup</strong> — makes every post identifiable mid-scroll, and the cafés give the online brand a physical community to film. The feed converts café atmosphere into home-coffee subscriptions.</p>
+    </article>
+
+    <!-- HOME & LIFESTYLE (florist) -->
+    <article class="card" data-cat="home" data-name="bloom and wild online florist">
+      <div class="cardhead"><div><h3>Bloom &amp; Wild</h3><p class="industry">Online florist · gifting e-commerce</p></div></div>
+      <p class="followers">Instagram <b>~260k followers</b><span class="flag">⚠ Older source (Valens Research) — dated. A combined-social figure of 1.8m by FY2025 also circulates and conflicts.</span></p>
+      <div class="links"><a class="ig" href="https://www.instagram.com/bloomandwild" target="_blank" rel="noopener">Instagram @bloomandwild</a><a href="https://www.facebook.com/bloomandwild" target="_blank" rel="noopener">Facebook</a></div>
+      <h4>Strongest formats</h4>
+      <ul class="formats"><li>Channel-specific content</li><li>Customer UGC &amp; tagging</li><li>Seasonal limited-edition urgency</li><li>Thoughtful Marketing — Mother's Day opt-out</li></ul>
+      <h4>Why it works</h4>
+      <p class="why">The Mother's Day opt-out is the standout lesson: <strong>respecting the audience's feelings built more loyalty than any campaign</strong>. Each channel has a different job — Instagram inspires with flower-care tips and Reels, Facebook sells — instead of cross-posting everything, and referral mechanics have been credited with £17m in attributed sales.</p>
+    </article>
+
+    <!-- JEWELLERY -->
+    <article class="card" id="brand-dlouise" data-cat="jewellery" data-top="1" data-name="d louise jewellery waterproof">
+      <div class="cardhead"><div><h3>D.LOUISE</h3><p class="industry">Jewellery — waterproof, everyday</p></div><span class="badge">TOP 10</span></div>
+      <p class="followers">Instagram <b>~280k followers</b> · 4 Dec 2026, INFLU · 12 employees</p>
+      <div class="links"><a class="ig" href="https://www.instagram.com/d.louise" target="_blank" rel="noopener">Instagram @d.louise</a><a href="https://www.facebook.com/d.louise" target="_blank" rel="noopener">Facebook</a></div>
+      <h4>Strongest formats</h4>
+      <ul class="formats"><li>Witty marketing videos</li><li>All-video feed</li><li>Founder storytelling — Olivia Jenkins</li><li>Charm storytelling</li></ul>
+      <h4>Why it works</h4>
+      <p class="why">A 12-person business out-posting bigger jewellery brands on video: <strong>humour + one clear promise (waterproof, everyday) + founder personality</strong>. A recent 12-post sample was 12/12 video, with 9 peaking — video suits both jewellery in motion and the algorithm.</p>
+    </article>
+
+    <article class="card" data-cat="jewellery" data-name="edge of ember sustainable fine jewellery">
+      <div class="cardhead"><div><h3>Edge of Ember</h3><p class="industry">Sustainable fine jewellery</p></div></div>
+      <p class="followers">Instagram <b>~160k followers</b> · Sept 2026, Gravity · 7 employees</p>
+      <div class="links"><a class="ig" href="https://www.instagram.com/edgeofember" target="_blank" rel="noopener">Instagram @edgeofember</a><a href="https://www.facebook.com/edgeofember" target="_blank" rel="noopener">Facebook</a></div>
+      <h4>Strongest formats</h4>
+      <ul class="formats"><li>All-video feed</li><li>Team-pick carousels — “what's winning in the office”</li><li>Creator collaborations</li><li>Seasonal colour carousels</li></ul>
+      <h4>Why it works</h4>
+      <p class="why">Seven employees, but the feed feels like a much bigger brand. <strong>Staff-as-models humanises a fine-jewellery price point</strong>, and the sustainability story — lab-grown diamonds, recycled metals — is baked into the bio and captions rather than bolted on. Personalisation (birthstones, initials) gives every post a gifting hook.</p>
+    </article>
+
+    <!-- FASHION & BEAUTY -->
+    <article class="card" id="brand-made-by-mitchell" data-cat="fashion" data-top="1" data-name="made by mitchell cosmetics personal brand">
+      <div class="cardhead"><div><h3>Made by Mitchell</h3><p class="industry">Colour cosmetics · founder-led personal brand</p></div><span class="badge">TOP 10</span></div>
+      <p class="followers">Instagram <b>~442k followers</b> · Apr 2026, InstME · 3.82% engagement · ~16 posts/week</p>
+      <div class="links"><a class="ig" href="https://www.instagram.com/madebymitchell" target="_blank" rel="noopener">Instagram @madebymitchell</a><a href="https://www.facebook.com/madebymitchell" target="_blank" rel="noopener">Facebook</a></div>
+      <h4>Strongest formats</h4>
+      <ul class="formats"><li>Founder tutorials — Mitchell Halliday</li><li>Live “Creative Sessions”</li><li>Product demos</li><li>TikTok Shop live selling</li><li>Neon visual identity</li></ul>
+      <h4>Why it works</h4>
+      <p class="why"><strong>The founder IS the content</strong> — artistry first, selling second — so the brand page inherits a creator's trust (his personal account has 1m+ followers). It was the first brand to make $1m in 24 hours on TikTok Shop, going from ~20 orders a month pre-TikTok to 200,000+ a month, with a team of 1–10 people.</p>
+    </article>
+
+    <article class="card" id="brand-upcircle" data-cat="fashion" data-top="1" data-name="upcircle beauty upcycled skincare">
+      <div class="cardhead"><div><h3>UpCircle Beauty</h3><p class="industry">Upcycled skincare · B Corp</p></div><span class="badge">TOP 10</span></div>
+      <p class="followers">Instagram <b>~190k followers</b> · Jul–Aug 2026 brand posts</p>
+      <div class="links"><a class="ig" href="https://www.instagram.com/upcirclebeauty" target="_blank" rel="noopener">Instagram @upcirclebeauty</a><a href="https://www.facebook.com/upcirclebeauty" target="_blank" rel="noopener">Facebook</a></div>
+      <h4>Strongest formats</h4>
+      <ul class="formats"><li>Co-creation polls</li><li>Customer-survey results carousels</li><li>Behind-the-scenes — 3-person social team</li><li>Reactive trend posting</li></ul>
+      <h4>Why it works</h4>
+      <p class="why">The community literally designs the products: <strong>“which scent family should we make next?” polls are market research disguised as engagement</strong>, and replying to nearly every comment turns a poll into a conversation. Co-founder Anna Brightman's mantra — “imperfection is perfection” — makes a small team feel human rather than polished.</p>
+    </article>
+
+    <article class="card" data-cat="fashion" data-name="nobodys child womenswear london">
+      <div class="cardhead"><div><h3>Nobody's Child</h3><p class="industry">Womenswear · London</p></div></div>
+      <p class="followers">Instagram <b>~484k followers</b> · Sept 2026, Gravity</p>
+      <div class="links"><a class="ig" href="https://www.instagram.com/nobodyschild" target="_blank" rel="noopener">Instagram @nobodyschild</a><a href="https://www.facebook.com/nobodyschild" target="_blank" rel="noopener">Facebook</a></div>
+      <h4>Strongest formats</h4>
+      <ul class="formats"><li>Styling series — one piece, three ways</li><li>Creator collaborations</li><li>Community events</li><li>Behind-the-scenes &amp; store sneak peeks</li><li>Everyday-fit Reels</li></ul>
+      <h4>Why it works</h4>
+      <p class="why">The styling series turns <strong>one product into three pieces of content and three reasons to buy</strong>. Real-women casting and community events (even pottery sessions) make a mid-sized label feel like a club, and sustainability is shown — factory, fabric, fit on different bodies — rather than claimed.</p>
+    </article>
+
+    <article class="card" data-cat="fashion" data-name="dancing leopard womenswear prints">
+      <div class="cardhead"><div><h3>Dancing Leopard</h3><p class="industry">Womenswear — Ibiza-inspired prints</p></div></div>
+      <p class="followers">Instagram <b>~231k followers</b> · Sept 2026, Gravity</p>
+      <div class="links"><a class="ig" href="https://www.instagram.com/dancingleopard" target="_blank" rel="noopener">Instagram @dancingleopard</a><a href="https://www.facebook.com/dancingleopard" target="_blank" rel="noopener">Facebook</a></div>
+      <h4>Strongest formats</h4>
+      <ul class="formats"><li>Lookbook Reels &amp; carousels</li><li>Creator voice-over styling videos</li><li>Launch teasers</li><li>Bold-print flat-lays</li></ul>
+      <h4>Why it works</h4>
+      <p class="why">A digital-first, Instagram-concentrated strategy from an 11–50-person team: <strong>one unmistakable visual language</strong> — bold animal and abstract prints, golden-hour styling — makes the grid recognisable at a glance. Creator-led lookbooks turn each drop into an event, and a 10% first-order email capture converts the attention.</p>
+    </article>
+
+    <article class="card" data-cat="fashion" data-name="silkfred fashion marketplace independent brands">
+      <div class="cardhead"><div><h3>SilkFred</h3><p class="industry">Fashion marketplace — independent brands</p></div></div>
+      <p class="followers">Instagram <b>~500k followers</b><span class="flag">⚠ At the very top of this list's size range (~1m social followers total, Jan 2024) — treat as the ceiling, not a typical entry.</span></p>
+      <div class="links"><a class="ig" href="https://www.instagram.com/silkfred" target="_blank" rel="noopener">Instagram @silkfred</a><a href="https://www.facebook.com/silkfred" target="_blank" rel="noopener">Facebook</a></div>
+      <h4>Strongest formats</h4>
+      <ul class="formats"><li>Facebook group conversations</li><li>Try On Tuesdays</li><li>Styling tips</li><li>Live streams</li><li>Indie-brand spotlights</li></ul>
+      <h4>Why it works</h4>
+      <p class="why"><strong>The Facebook group is the strategy:</strong> “social media as our shop floor” — real personal conversations replace anonymous e-commerce. The marketplace's job is making small brands discoverable, so SilkFred's content markets other people's products and still builds its own brand. Live streams and try-ons collapse the gap between seeing and buying.</p>
+    </article>
+
+    <article class="card" data-cat="fashion" data-name="tala sustainable activewear grace beverley">
+      <div class="cardhead"><div><h3>TALA</h3><p class="industry">Sustainable activewear · founder Grace Beverley</p></div></div>
+      <p class="followers">Instagram <b>~345k followers</b><span class="flag">⚠ 2023 figure (Retail Gazette) — stale; current count not verified.</span></p>
+      <div class="links"><a class="ig" href="https://www.instagram.com/wearetala" target="_blank" rel="noopener">Instagram @wearetala</a><a href="https://www.facebook.com/wearetala" target="_blank" rel="noopener">Facebook</a></div>
+      <h4>Strongest formats</h4>
+      <ul class="formats"><li>Founder-led transparency</li><li>Store-launch documentation</li><li>Inclusive community Reels</li><li>Design &amp; drop behind-the-scenes</li></ul>
+      <h4>Why it works</h4>
+      <p class="why">Founder-led storytelling turns a launch into a shared journey — <strong>followers watched the store being built before they could shop in it</strong>. Inclusive casting is the visual identity, not a one-off campaign, so the community does much of the selling.</p>
+    </article>
+
+    <!-- HOME & INTERIOR -->
+    <article class="card" data-cat="home" data-name="rockett st george home interiors maximalist">
+      <div class="cardhead"><div><h3>Rockett St George</h3><p class="industry">Home interiors — maximalist</p></div></div>
+      <p class="followers">Instagram <b>~300–330k followers</b><span class="flag">⚠ Range: 330k in a Jul 2025 brand post, 292k in a review listing. Facebook figures conflict (89k vs 43k likes).</span></p>
+      <div class="links"><a class="ig" href="https://www.instagram.com/rockettstgeorge.co.uk" target="_blank" rel="noopener">Instagram @rockettstgeorge.co.uk</a><a href="https://www.facebook.com/rockettstgeorge" target="_blank" rel="noopener">Facebook</a></div>
+      <h4>Strongest formats</h4>
+      <ul class="formats"><li>Founder-led home tours</li><li>Maximalist visual identity</li><li>Personal storytelling carousels</li><li>“Faces behind the brand”</li></ul>
+      <h4>Why it works</h4>
+      <p class="why">A <strong>fiercely distinctive visual world</strong> — maximalist, colourful, unapologetic — makes the feed recognisable at a glance, and founder-led tours put a person behind the products. Personal milestones shared as carousels (an 18th-anniversary post, a Pride party) build loyalty a catalogue feed never could.</p>
+    </article>
+
+    <article class="card" data-cat="home" data-name="graham and green furniture homeware family">
+      <div class="cardhead"><div><h3>Graham &amp; Green</h3><p class="industry">Eclectic furniture &amp; homeware · family-run since 1974</p></div></div>
+      <p class="followers">Instagram <b>~278k followers</b> · Sept 2026, Gravity · Facebook ~126k</p>
+      <div class="links"><a class="ig" href="https://www.instagram.com/grahamandgreen" target="_blank" rel="noopener">Instagram @grahamandgreen</a><a href="https://www.facebook.com/grahamandgreen" target="_blank" rel="noopener">Facebook</a></div>
+      <h4>Strongest formats</h4>
+      <ul class="formats"><li>Vintage Collection Reels — hands-on sourcing</li><li>Styled room-tour Reels</li><li>Flat-lays of one-off pieces</li><li>Availability replies teasing future drops</li></ul>
+      <h4>Why it works</h4>
+      <p class="why"><strong>Heritage + scarcity:</strong> every vintage piece is one-of-a-kind with a story (“wears its history with pride”), so the feed creates genuine urgency — when it's sold, it's gone. Calm, curated styling is a deliberate contrast to fast-furniture feeds, and it matches the customer.</p>
+    </article>
+
+    <article class="card" data-cat="home" data-name="pooky decorative lighting">
+      <div class="cardhead"><div><h3>Pooky</h3><p class="industry">Decorative lighting</p></div></div>
+      <p class="followers">Instagram <b>~309k followers</b> · Q2 2026, ClickThrough benchmark · Facebook ~48.8k</p>
+      <div class="links"><a class="ig" href="https://www.instagram.com/pookylights" target="_blank" rel="noopener">Instagram @pookylights</a><a href="https://www.facebook.com/pookylights" target="_blank" rel="noopener">Facebook</a></div>
+      <h4>Strongest formats</h4>
+      <ul class="formats"><li>#PookyLights customer UGC</li><li>Room-set Reels</li><li>Blog inspiration repurposed for social</li></ul>
+      <h4>Why it works</h4>
+      <p class="why">Lighting is hard to sell in a product shot and easy to sell in someone's living room — so <strong>the UGC hashtag turns customers into the entire creative department</strong>. One consistent ask (“Share your #PookyLights for a chance to be featured”) generates a permanent stream of authentic content.</p>
+    </article>
+
+    <article class="card" id="brand-smol" data-cat="home" data-top="1" data-name="smol eco cleaning products subscription">
+      <div class="cardhead"><div><h3>smol</h3><p class="industry">Eco cleaning products · subscription</p></div><span class="badge">TOP 10</span></div>
+      <p class="followers">Instagram <b>~176k followers</b> · Sept 2026, Gravity · Facebook ~182k likes (Q2 2024)</p>
+      <div class="links"><a class="ig" href="https://www.instagram.com/smolproducts" target="_blank" rel="noopener">Instagram @smolproducts</a><a href="https://www.facebook.com/smolproducts" target="_blank" rel="noopener">Facebook</a></div>
+      <h4>Strongest formats</h4>
+      <ul class="formats"><li>Direct-comparison creative</li><li>Free-trial offer Reels</li><li>Plastic-saved tracker</li><li>“Smol circle” tester community</li></ul>
+      <h4>Why it works</h4>
+      <p class="why">A free trial turned social into the acquisition engine for a low-consideration category — try it free, then subscribe. <strong>Comparison copy does the persuasion in one line</strong> (“works like Ariel, costs less, zero plastic”), and the ~12,000-strong customer testing panel supplies both product feedback and social proof.</p>
+    </article>
+
+    <article class="card" data-cat="home" data-name="neom wellbeing lifestyle wellness fragrance">
+      <div class="cardhead"><div><h3>NEOM Wellbeing</h3><p class="industry">Lifestyle / wellness — fragrance &amp; wellbeing</p></div></div>
+      <p class="followers">Instagram <b>~253k followers</b><span class="flag">⚠ 2023 analysis — stale; current count not verified.</span></p>
+      <div class="links"><a class="ig" href="https://www.instagram.com/neomwellbeing" target="_blank" rel="noopener">Instagram @neomwellbeing</a><a href="https://www.facebook.com/neomwellbeing" target="_blank" rel="noopener">Facebook</a></div>
+      <h4>Strongest formats</h4>
+      <ul class="formats"><li>Outcome-led copy — “Sleep deeper tonight”</li><li>Ambassadors programme</li><li>Wellbeing ritual Reels</li><li>Ambassador UGC</li></ul>
+      <h4>Why it works</h4>
+      <p class="why">NEOM sells the outcome — better sleep, less stress — not the candle. Its Ambassadors programme turned customers into a measurable channel: <strong>16.7m+ reach in 12 months, 967 pieces of UGC, $104k+ referral revenue and 3x ROAS</strong> (Oct 2022–Sept 2023, Duel) — a template for ambassador programmes at normal-brand scale.</p>
+    </article>
+
+    <!-- TRAVEL & FINTECH -->
+    <article class="card" data-cat="travel" data-name="much better adventures small group adventure travel">
+      <div class="cardhead"><div><h3>Much Better Adventures</h3><p class="industry">Small-group adventure travel</p></div></div>
+      <p class="followers">Instagram <b>~297k followers</b> · Oct 2026, Nayavo</p>
+      <div class="links"><a class="ig" href="https://www.instagram.com/muchbetteradventures" target="_blank" rel="noopener">Instagram @muchbetteradventures</a><a href="https://www.facebook.com/muchbetteradventures" target="_blank" rel="noopener">Facebook</a></div>
+      <h4>Strongest formats</h4>
+      <ul class="formats"><li>Itinerary carousels with duration on every slide</li><li>Aspirational Reels</li><li>Traveller photos &amp; testimonials</li><li>#DoWildThings UGC</li></ul>
+      <h4>Why it works</h4>
+      <p class="why">Every post is <strong>a bookable itinerary with a duration and a feeling attached</strong> — inspiration and conversion in the same asset. The copy (“Choose ‘I can't believe we did that’ over ‘I wish we had done that’”) turns “one day” into a booking, and tagging a travel companion in the comments does the distribution for free.</p>
+    </article>
+
+    <article class="card" id="brand-flash-pack" data-cat="travel" data-top="1" data-name="flash pack group adventures solo travellers">
+      <div class="cardhead"><div><h3>Flash Pack</h3><p class="industry">Group adventures for solo travellers, 30s–40s</p></div><span class="badge">TOP 10</span></div>
+      <p class="followers">Instagram <b>~218k followers</b> · Dec 2026, Starngage<span class="flag">⚠ Conflicts with 550k shown on a Jan 2026 brand post — do not quote one figure without this flag.</span></p>
+      <div class="links"><a class="ig" href="https://www.instagram.com/flashpack" target="_blank" rel="noopener">Instagram @flashpack</a><a href="https://www.facebook.com/flashpack" target="_blank" rel="noopener">Facebook</a></div>
+      <h4>Strongest formats</h4>
+      <ul class="formats"><li>Trend memes &amp; carousels</li><li>Stories polls on next destinations</li><li>Past-traveller interviews</li><li>Live Q&amp;As</li><li>Friendship campaigns</li></ul>
+      <h4>Why it works</h4>
+      <p class="why"><strong>“Think like a content publisher, not a brand.”</strong> The audience is a community of solo travellers, and the content serves them — memes, advice, each other — before it sells trips. Instagram grew 10k → 150k in 12 months at ~4% engagement, and a £15k asset library (one traveller, eight back-to-back trips) drove £30m+ in bookings. Its loneliness campaigns drew 1,000+ DMs on a single post.</p>
+    </article>
+
+    <article class="card" data-cat="travel" data-name="plum fintech smart saving investing app">
+      <div class="cardhead"><div><h3>Plum</h3><p class="industry">Fintech — smart saving &amp; investing app</p></div></div>
+      <p class="followers">Instagram <b>~54k followers</b> · Sept 2026 brand post · 51,623, Instastatistics</p>
+      <div class="links"><a class="ig" href="https://www.instagram.com/withplum" target="_blank" rel="noopener">Instagram @withplum</a><a href="https://www.facebook.com/withplum" target="_blank" rel="noopener">Facebook</a></div>
+      <h4>Strongest formats</h4>
+      <ul class="formats"><li>Educational carousels</li><li>Real-user saving stories with dashboard proof</li><li>Seasonal automation hooks</li><li>52-Week Challenge content</li></ul>
+      <h4>Why it works</h4>
+      <p class="why">A small fintech page that <strong>teaches instead of selling</strong>: each carousel explains one automation in plain language with a real number attached (“Sunny Days +£2” when the sun shines; “Rainy Days” weather-triggered saving). Named savers with app-dashboard screenshots — “I've saved over £15,000 for my first home thanks to Plum” — do the trust-building a regulated brand can't do with hype.</p>
+    </article>
+
+  </main>
+  <p class="empty" id="empty">No brand matches that search. Try a different name or clear the filter.</p>
+
+  <section class="closing">
+    <h2>Portfolio notes</h2>
+    <ul>
+      <li><strong>Social links only.</strong> Every card in this portfolio links only to the brand's official Instagram and Facebook pages — the two platforms this portfolio is about.</li>
+      <li><strong>Counts move.</strong> Every follower figure is an approximate snapshot from November–December 2026 trackers (Gravity by Benchr, Buzzlytics, INFLU, Instastatistics, Starngage, Nayavo, ERGauge, ClickThrough benchmarks, Kolsquare) or dated articles — re-check before quoting one to a client, especially the flagged ones: Pact Coffee, Flash Pack, Rockett St George, Bloom &amp; Wild, NEOM and TALA.</li>
+      <li><strong>The pattern across all 29:</strong> a person on camera (founder, staff or customer), one repeated promise, a named series or hashtag that makes content recognisable, and a community mechanic — a poll, a group, a tester panel, a UGC hashtag — that turns viewers into contributors, then customers.</li>
+    </ul>
+  </section>
+
+  <footer>Social Media Portfolio by Draft by Ryan — Ryan Design Services. Researched December 2026 from the brands' public Instagram and Facebook pages, tracker snapshots and published case studies (including Hydrogen, Bigg, Pepper Agency, Duel, Alt Marketing School, The Grocer and the Flash Pack growth case study). Follower counts are approximate and dated as shown on each card.</footer>
+</div>
+
+<script>
+(function(){
+  var chips=document.querySelectorAll('.chip');
+  var cards=document.querySelectorAll('.card');
+  var q=document.getElementById('q');
+  var countline=document.getElementById('countline');
+  var empty=document.getElementById('empty');
+  var active='all';
+  function apply(){
+    var term=(q.value||'').toLowerCase().trim();
+    var shown=0;
+    cards.forEach(function(c){
+      var okCat = active==='all' || (active==='top' ? c.getAttribute('data-top')==='1' : c.getAttribute('data-cat')===active);
+      var okTerm = !term || (c.getAttribute('data-name')+' '+c.textContent).toLowerCase().indexOf(term)>-1;
+      var show = okCat && okTerm;
+      c.classList.toggle('hidden',!show);
+      if(show) shown++;
+    });
+    countline.textContent = shown===cards.length ? 'Showing all 29 brands' : ('Showing '+shown+' of 29 brands');
+    empty.classList.toggle('show',shown===0);
+  }
+  chips.forEach(function(ch){
+    ch.addEventListener('click',function(){
+      chips.forEach(function(x){x.setAttribute('aria-pressed','false')});
+      ch.setAttribute('aria-pressed','true');
+      active=ch.getAttribute('data-filter');
+      apply();
+    });
+  });
+  q.addEventListener('input',apply);
+})();
+</script>
+</body>
 </html>
